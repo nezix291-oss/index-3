@@ -1,1 +1,1707 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FKW Faction Kenway - Rejoignez l'élite du DarkRP sur Garry's Mod. Une famille sérieuse et organisée vous attend.">
+    <meta name="keywords" content="FKW, Faction Kenway, Garry's Mod, DarkRP, Gang, Roleplay, TeamPeinard">
+    <title>FKW | Faction Kenway - L'Excellence du DarkRP</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
+    <style>
+        :root {
+            --primary: #9333ea;
+            --primary-dark: #7c3aed;
+            --primary-light: #a855f7;
+            --secondary: #c084fc;
+            --accent: #e879f9;
+            --bg-dark: #0a0a0f;
+            --bg-card: rgba(15, 15, 25, 0.8);
+            --bg-glass: rgba(147, 51, 234, 0.1);
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --border: rgba(147, 51, 234, 0.3);
+            --gradient-1: linear-gradient(135deg, #9333ea 0%, #c084fc 100%);
+            --gradient-2: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+            --shadow-glow: 0 0 40px rgba(147, 51, 234, 0.4);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(147, 51, 234, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(192, 132, 252, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(232, 121, 249, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            padding: 1rem 5%;
+            background: rgba(10, 10, 15, 0.95);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            -webkit-text-fill-color: white;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 30px;
+            height: 3px;
+            background: var(--text-primary);
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 5% 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(147, 51, 234, 0.3) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 1000px;
+            z-index: 1;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.5rem;
+            background: var(--bg-glass);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .badge i {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            animation: fadeInUp 0.8s ease 0.2s both;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 span {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-weight: 500;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.8s both;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 10px 40px rgba(147, 51, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(147, 51, 234, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-glass);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .btn-discord {
+            background: #5865F2;
+            color: white;
+            box-shadow: 0 10px 40px rgba(88, 101, 242, 0.4);
+        }
+
+        .btn-discord:hover {
+            background: #4752C4;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(88, 101, 242, 0.6);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 4rem 5%;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-glass);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: var(--bg-glass);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 4rem;
+            border: 1px solid var(--border);
+            margin: 4rem auto;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .about-card {
+            padding: 2rem;
+            background: var(--bg-glass);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            transition: var(--transition);
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .about-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* Hierarchy Section */
+        .hierarchy-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .hierarchy-category {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .hierarchy-category:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .hierarchy-header {
+            padding: 1.5rem 2rem;
+            background: var(--bg-glass);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .hierarchy-header h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            flex: 1;
+        }
+
+        .hierarchy-count {
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .hierarchy-ranks {
+            padding: 1.5rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .rank-badge {
+            padding: 0.75rem 1.5rem;
+            background: rgba(147, 51, 234, 0.1);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        .rank-badge:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .rank-officier { border-left: 4px solid #f59e0b; }
+        .rank-superieur { border-left: 4px solid #ef4444; }
+        .rank-officers { border-left: 4px solid #9333ea; }
+        .rank-sous-officers { border-left: 4px solid #c084fc; }
+        .rank-militaire { border-left: 4px solid #10b981; }
+
+        /* Rules Section */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .rule-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rule-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .rule-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .rule-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .rule-number {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        .rule-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .rule-card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .rule-card ul {
+            color: var(--text-secondary);
+            margin-top: 1rem;
+            padding-left: 1.5rem;
+            line-height: 2;
+        }
+
+        /* Links Section - NOUVEAU DESIGN AVEC LOGOS */
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .link-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: var(--transition);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-1);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 0;
+        }
+
+        .link-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .link-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .link-logo {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1.5rem;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .link-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .link-card:hover .link-logo {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .link-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .link-card p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .link-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--bg-glass);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Server Info */
+        .server-info {
+            background: linear-gradient(135deg, rgba(147, 51, 234, 0.15) 0%, rgba(192, 132, 252, 0.1) 100%);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 4rem;
+            margin: 4rem auto;
+        }
+
+        .server-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .server-image {
+            text-align: center;
+        }
+
+        .server-logo {
+            width: 200px;
+            height: 200px;
+            background: var(--gradient-1);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            margin: 0 auto;
+            box-shadow: var(--shadow-glow);
+            animation: float-logo 3s ease-in-out infinite;
+        }
+
+        @keyframes float-logo {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .server-details h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .server-details p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .server-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-glass);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .feature-item i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 4rem 5% 2rem;
+            margin-top: 6rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-column h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-column a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-column a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .server-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: flex;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .cta-group {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .about, .server-info {
+                padding: 2rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .rules-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Loading animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loader-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            animation: pulse-text 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse-text {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <div class="loader-text">CHARGEMENT...</div>
+        </div>
+    </div>
+
+    <!-- Background Animation -->
+    <div class="bg-animation"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="window.scrollTo(0,0)">
+                <div class="logo-icon">K</div>
+                <span>FKW</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#apropos">À Propos</a></li>
+                <li><a href="#hierarchie">Hiérarchie</a></li>
+                <li><a href="#reglement">Règlement</a></li>
+                <li><a href="#liens">Liens</a></li>
+            </ul>
+            <div class="mobile-menu" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="hero-content">
+            <div class="badge">
+                <i class="fas fa-circle"></i>
+                <span>50 membres en ligne</span>
+            </div>
+            <h1>
+                <span>Faction Kenway</span><br>
+                L'Excellence du DarkRP
+            </h1>
+            <p class="hero-subtitle">Rejoignez l'élite de Garry's Mod</p>
+            <p class="hero-description">
+                La Faction Kenway est bien plus qu'un simple gang. Nous sommes une famille organisée, 
+                sérieuse et déterminée à dominer le monde de DarkRP sur le serveur "Le Monde des Débutants". 
+                Rejoignez-nous et écrivez votre histoire.
+            </p>
+            <div class="cta-group">
+                <a href="https://discord.gg/G4bmWN2s6S" target="_blank" class="btn btn-discord">
+                    <i class="fab fa-discord"></i>
+                    Rejoindre le Discord FKW
+                </a>
+                <a href="#apropos" class="btn btn-secondary">
+                    <i class="fas fa-chevron-down"></i>
+                    En savoir plus
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <div class="stats">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-number">126</div>
+                <div class="stat-label">Membres</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-user-check"></i></div>
+                <div class="stat-number">50</div>
+                <div class="stat-label">En Ligne</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-calendar"></i></div>
+                <div class="stat-number">2025</div>
+                <div class="stat-label">Depuis Juin</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-gamepad"></i></div>
+                <div class="stat-number">GMOD</div>
+                <div class="stat-label">Plateforme</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="apropos">
+        <div class="section-header fade-in">
+            <span class="section-tag">Qui Sommes-Nous</span>
+            <h2 class="section-title">À Propos de la Faction</h2>
+            <p class="section-subtitle">
+                Une organisation structurée et professionnelle dédiée au roleplay de qualité
+            </p>
+        </div>
+
+        <div class="about fade-in">
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Sérieux & Professionnalisme</h3>
+                    <p>
+                        La famille Kenway est une famille sérieuse. Nous attendons de chaque membre 
+                        un comportement professionnel et un respect total du roleplay. Ici, pas de 
+                        place pour l'amateurisme.
+                    </p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <h3>Structure Hiérarchique</h3>
+                    <p>
+                        Notre organisation militaire vous permet d'évoluer selon vos mérites. 
+                        De soldat à officier, chaque grade s'obtient par votre implication et 
+                        votre loyauté envers la faction.
+                    </p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>Confidentialité</h3>
+                    <p>
+                        Les informations internes de la famille ne doivent pas être partagées en 
+                        dehors du serveur. La loyauté et la discrétion sont des valeurs fondamentales 
+                        chez Kenway.
+                    </p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Objectifs Communs</h3>
+                    <p>
+                        Ensemble, nous visons la domination du serveur DarkRP. Chaque membre contribue 
+                        à la réussite collective através d'actions coordonnées et stratégiques.
+                    </p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Communication</h3>
+                    <p>
+                        Les décisions importantes sont discutées avec les hauts gradés. Nous privilégions 
+                        une communication claire et transparente pour assurer la cohésion du groupe.
+                    </p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>Activité Requise</h3>
+                    <p>
+                        Soyez actif et impliqué dans la famille. Un membre inactif trop longtemps 
+                        pourra être exclu. Prévenez en cas d'absence dans le salon dédié.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Server Info -->
+    <div class="server-info fade-in">
+        <div class="server-content">
+            <div class="server-image">
+                <div class="server-logo">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+            </div>
+            <div class="server-details">
+                <h3>Le Monde des Débutants</h3>
+                <p>
+                    Notre faction évolue sur le serveur Garry's Mod "Le Monde des Débutants" dans la 
+                    catégorie DarkRP. Un serveur actif et communautaire qui offre une expérience de 
+                    jeu riche et immersive.
+                </p>
+                <div class="server-features">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Mode DarkRP avec économie réaliste</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Communauté active et bienveillante</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Systèmes personnalisés et uniques</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Staff à l'écoute et professionnel</span>
+                    </div>
+                </div>
+                <div style="margin-top: 2rem;">
+                    <a href="https://discord.gg/C7vUeGta3j" target="_blank" class="btn btn-primary">
+                        <i class="fab fa-discord"></i>
+                        Discord du Serveur
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hierarchy Section -->
+    <section id="hierarchie">
+        <div class="section-header fade-in">
+            <span class="section-tag">Organisation</span>
+            <h2 class="section-title">Hiérarchie de la Faction</h2>
+            <p class="section-subtitle">
+                Une structure militaire claire pour une efficacité maximale
+            </p>
+        </div>
+
+        <div class="hierarchy-grid fade-in">
+            <div class="hierarchy-category">
+                <div class="hierarchy-header">
+                    <i class="fas fa-crown" style="color: #f59e0b; font-size: 1.5rem;"></i>
+                    <h3>État-Major</h3>
+                    <span class="hierarchy-count">Leadership</span>
+                </div>
+                <div class="hierarchy-ranks">
+                    <span class="rank-badge rank-officier">@Général</span>
+                    <span class="rank-badge rank-officier">@Lieutenant-général</span>
+                </div>
+            </div>
+
+            <div class="hierarchy-category">
+                <div class="hierarchy-header">
+                    <i class="fas fa-star" style="color: #ef4444; font-size: 1.5rem;"></i>
+                    <h3>Officiers Supérieurs</h3>
+                    <span class="hierarchy-count">Commandement</span>
+                </div>
+                <div class="hierarchy-ranks">
+                    <span class="rank-badge rank-superieur">@Commandant</span>
+                    <span class="rank-badge rank-superieur">@Capitaine</span>
+                </div>
+            </div>
+
+            <div class="hierarchy-category">
+                <div class="hierarchy-header">
+                    <i class="fas fa-medal" style="color: #9333ea; font-size: 1.5rem;"></i>
+                    <h3>Officiers</h3>
+                    <span class="hierarchy-count">Encadrement</span>
+                </div>
+                <div class="hierarchy-ranks">
+                    <span class="rank-badge rank-officers">@Lieutenant</span>
+                    <span class="rank-badge rank-officers">@Sous-Lieutenant</span>
+                    <span class="rank-badge rank-officers">@Elève officier</span>
+                </div>
+            </div>
+
+            <div class="hierarchy-category">
+                <div class="hierarchy-header">
+                    <i class="fas fa-shield-alt" style="color: #c084fc; font-size: 1.5rem;"></i>
+                    <h3>Sous-Officiers</h3>
+                    <span class="hierarchy-count">Expérience</span>
+                </div>
+                <div class="hierarchy-ranks">
+                    <span class="rank-badge rank-sous-officers">@Major</span>
+                    <span class="rank-badge rank-sous-officers">@Adjudant-Chef</span>
+                    <span class="rank-badge rank-sous-officers">@Adjudant</span>
+                    <span class="rank-badge rank-sous-officers">@Sergent-Chef</span>
+                    <span class="rank-badge rank-sous-officers">@Sergent</span>
+                </div>
+            </div>
+
+            <div class="hierarchy-category">
+                <div class="hierarchy-header">
+                    <i class="fas fa-user-friends" style="color: #10b981; font-size: 1.5rem;"></i>
+                    <h3>Militaires de Rang</h3>
+                    <span class="hierarchy-count">Membres</span>
+                </div>
+                <div class="hierarchy-ranks">
+                    <span class="rank-badge rank-militaire">@Caporal-Chef</span>
+                    <span class="rank-badge rank-militaire">@Caporal</span>
+                    <span class="rank-badge rank-militaire">@Soldat 1ère classe</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rules Section -->
+    <section id="reglement">
+        <div class="section-header fade-in">
+            <span class="section-tag">Règles</span>
+            <h2 class="section-title">Règlement de la Faction</h2>
+            <p class="section-subtitle">
+                Des règles claires pour garantir le bon fonctionnement de la famille
+            </p>
+        </div>
+
+        <div class="rules-grid fade-in">
+            <div class="rule-card">
+                <div class="rule-number">1</div>
+                <h3>Respect et Bonne Conduite</h3>
+                <p>Respectez tous les membres, aucune insulte ou provocation ne sera tolérée.</p>
+                <ul>
+                    <li>Pas de discrimination</li>
+                    <li>Pas de racisme</li>
+                    <li>Pas de discours haineux</li>
+                    <li>Respect mutuel obligatoire</li>
+                </ul>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-number">2</div>
+                <h3>Rôleplay et Sérieux</h3>
+                <p>La famille Kenway est une famille sérieuse, respectez votre rôle en jeu.</p>
+                <ul>
+                    <li>Roleplay de qualité requis</li>
+                    <li>Sérieux dans les interactions</li>
+                    <li>Respect de l'immersion</li>
+                    <li>Professionnalisme attendu</li>
+                </ul>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-number">3</div>
+                <h3>Confidentialité et Loyauté</h3>
+                <p>Les informations internes de la famille ne doivent pas être partagées en dehors du serveur.</p>
+                <ul>
+                    <li>Discrétion absolue</li>
+                    <li>Loyauté envers la faction</li>
+                    <li>Trahison sévèrement sanctionnée</li>
+                    <li>Protection des informations</li>
+                </ul>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-number">4</div>
+                <h3>Communication</h3>
+                <p>Les décisions importantes doivent être discutées avec les hauts gradés.</p>
+                <ul>
+                    <li>Communication transparente</li>
+                    <li>Respect de la chaîne de commandement</li>
+                    <li>Écoute des supérieurs</li>
+                    <li>Participation active</li>
+                </ul>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-number">5</div>
+                <h3>Activité et Engagement</h3>
+                <p>Soyez actif et impliqué dans la famille. Un membre inactif trop longtemps pourra être exclu.</p>
+                <ul>
+                    <li>Activité régulière requise</li>
+                    <li>Implication dans les événements</li>
+                    <li>Prévenir en cas d'absence</li>
+                    <li>Participation aux actions de groupe</li>
+                </ul>
+            </div>
+
+            <div class="rule-card">
+                <div class="rule-number">6</div>
+                <h3>Sanctions</h3>
+                <p>En cas de non-respect du règlement, des avertissements seront donnés.</p>
+                <ul>
+                    <li>Avertissements progressifs</li>
+                    <li>Exclusion temporaire possible</li>
+                    <li>Exclusion définitive pour fautes graves</li>
+                    <li>Sanctions selon gravité des actes</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Links Section - MODIFIÉE AVEC LOGOS -->
+    <section id="liens">
+        <div class="section-header fade-in">
+            <span class="section-tag">Ressources</span>
+            <h2 class="section-title">Liens Utiles</h2>
+            <p class="section-subtitle">
+                Accédez à toutes nos plateformes et ressources en un clic
+            </p>
+        </div>
+
+        <div class="links-grid fade-in">
+            <!-- Discord FKW avec logo Kenway -->
+            <a href="https://discord.gg/G4bmWN2s6S" target="_blank" class="link-card">
+                <div class="link-logo" style="background: linear-gradient(135deg, #9333ea 0%, #c084fc 100%); box-shadow: 0 0 30px rgba(147, 51, 234, 0.5);">
+                    <!-- REMPLACER PAR LE LOGO KENWAY -->
+                    <img src="logo-kenway.png" alt="Logo Faction Kenway">
+                </div>
+                <h3>Discord FKW</h3>
+                <p>Rejoignez notre serveur Discord principal pour interagir avec la faction et rester informé.</p>
+                <span class="link-badge">
+                    <i class="fas fa-users"></i>
+                    126 membres
+                </span>
+            </a>
+
+            <!-- Discord Serveur GMOD avec logo Team Peinard -->
+            <a href="https://discord.gg/C7vUeGta3j" target="_blank" class="link-card">
+                <div class="link-logo" style="background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);">
+                    <!-- REMPLACER PAR LE LOGO TEAM PEINARD -->
+                    <img src="logo-teampeinard.png" alt="Logo Team Peinard">
+                </div>
+                <h3>Discord Serveur GMOD</h3>
+                <p>Le Discord officiel du serveur "Le Monde des Débutants" pour le DarkRP.</p>
+                <span class="link-badge">
+                    <i class="fas fa-gamepad"></i>
+                    Serveur Garry's Mod
+                </span>
+            </a>
+
+            <!-- Forum TeamPeinard avec logo Team Peinard -->
+            <a href="https://forum.teampeinard.net/portal.php" target="_blank" class="link-card">
+                <div class="link-logo" style="background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);">
+                    <!-- REMPLACER PAR LE LOGO TEAM PEINARD -->
+                    <img src="logo-teampeinard.png" alt="Logo Team Peinard">
+                </div>
+                <h3>Forum TeamPeinard</h3>
+                <p>Accédez au forum communautaire pour les annonces, tutoriels et discussions.</p>
+                <span class="link-badge">
+                    <i class="fas fa-comments"></i>
+                    Communauté
+                </span>
+            </a>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section style="text-align: center; padding: 6rem 5%;">
+        <div class="fade-in">
+            <h2 style="font-family: 'Orbitron', sans-serif; font-size: 2.5rem; margin-bottom: 1.5rem;">
+                Prêt à <span style="background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Rejoindre</span> l'Élite ?
+            </h2>
+            <p style="color: var(--text-secondary); font-size: 1.2rem; max-width: 600px; margin: 0 auto 2rem;">
+                La Faction Kenway vous attend. Montrez votre valeur et intégrez une organisation 
+                sérieuse et professionnelle.
+            </p>
+            <div class="cta-group" style="justify-content: center;">
+                <a href="https://discord.gg/G4bmWN2s6S" target="_blank" class="btn btn-discord">
+                    <i class="fab fa-discord"></i>
+                    Rejoindre Maintenant
+                </a>
+                <a href="https://forum.teampeinard.net/portal.php" target="_blank" class="btn btn-secondary">
+                    <i class="fas fa-external-link-alt"></i>
+                    Visiter le Forum
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <div class="logo-icon">K</div>
+                    <span>FKW | Faction Kenway</span>
+                </div>
+                <p>
+                    La Faction Kenway est une organisation sérieuse et structurée sur le serveur 
+                    Garry's Mod "Le Monde des Débutants". Rejoignez-nous et écrivez votre histoire 
+                    dans l'univers du DarkRP.
+                </p>
+                <div class="social-links">
+                    <a href="https://discord.gg/G4bmWN2s6S" target="_blank" title="Discord FKW">
+                        <i class="fab fa-discord"></i>
+                    </a>
+                    <a href="https://discord.gg/C7vUeGta3j" target="_blank" title="Discord Serveur">
+                        <i class="fab fa-discord"></i>
+                    </a>
+                    <a href="https://forum.teampeinard.net/portal.php" target="_blank" title="Forum">
+                        <i class="fas fa-globe"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#accueil"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+                    <li><a href="#apropos"><i class="fas fa-chevron-right"></i> À Propos</a></li>
+                    <li><a href="#hierarchie"><i class="fas fa-chevron-right"></i> Hiérarchie</a></li>
+                    <li><a href="#reglement"><i class="fas fa-chevron-right"></i> Règlement</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Liens Rapides</h4>
+                <ul>
+                    <li><a href="https://discord.gg/G4bmWN2s6S" target="_blank"><i class="fas fa-chevron-right"></i> Discord FKW</a></li>
+                    <li><a href="https://discord.gg/C7vUeGta3j" target="_blank"><i class="fas fa-chevron-right"></i> Discord GMOD</a></li>
+                    <li><a href="https://forum.teampeinard.net/portal.php" target="_blank"><i class="fas fa-chevron-right"></i> Forum</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Informations</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Serveur: Le Monde des Débutants</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Mode: DarkRP</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Plateforme: Garry's Mod</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Depuis: Juin 2025</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                &copy; 2025 Faction Kenway. Tous droits réservés. | 
+                Site créé avec <i class="fas fa-heart" style="color: var(--accent);"></i> pour la communauté
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Remove loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 500);
+        });
+
+        // Create particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.background = 'rgba(10, 10, 15, 0.95)';
+            navLinks.style.padding = '2rem';
+            navLinks.style.borderBottom = '1px solid var(--border)';
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Counter animation for stats
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start);
+                }
+            }, 16);
+        }
+
+        // Trigger counter animation when stats section is visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(stat => {
+                        const text = stat.textContent;
+                        const number = parseInt(text);
+                        if (!isNaN(number)) {
+                            animateCounter(stat, number);
+                        }
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+
+        // Add parallax effect to hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
